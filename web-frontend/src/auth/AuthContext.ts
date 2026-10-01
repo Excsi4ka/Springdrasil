@@ -2,6 +2,7 @@ import { createContext, useContext } from 'react'
 
 export type AuthContextValue = {
   loggedIn: boolean
+  jwtToken?: string
 }
 
 export const unauthenticatedAuth: AuthContextValue = {

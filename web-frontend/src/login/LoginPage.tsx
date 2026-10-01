@@ -1,4 +1,4 @@
-import {AppBar, Box, Button, Divider, Paper, Stack, TextField, Toolbar, Typography} from "@mui/material";
+import {AppBar, Box, Button, Paper, Stack, TextField, Toolbar, Typography} from "@mui/material";
 import ThemeToggle from "../component/ThemeToggle.tsx";
 import {useState} from "react";
 import type {FormEvent} from "react";
@@ -31,7 +31,7 @@ export default function LoginPage() {
 
         const credentials = {email: trimmedEmail, password: password};
 
-        void fetch("/", {
+        void fetch("/api/auth/login", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
@@ -126,12 +126,12 @@ export default function LoginPage() {
                     <Button type="submit" variant="contained">
                         Sign in
                     </Button>
-                    <Divider>
-                        or
-                    </Divider>
-                    <Button>
-                        Forgot password?
-                    </Button>
+                    {/*<Divider>*/}
+                    {/*    or*/}
+                    {/*</Divider>*/}
+                    {/*<Button>*/}
+                    {/*    Forgot password?*/}
+                    {/*</Button>*/}
                 </Stack>
             </Paper>
         </Box>
