@@ -2,6 +2,8 @@ package dev.excsi.springdrasil.service.web
 
 import dev.excsi.springdrasil.configuration.properties.JwtConfigurationProperties
 import dev.excsi.springdrasil.model.User
+import org.springframework.security.oauth2.jose.jws.MacAlgorithm
+import org.springframework.security.oauth2.jwt.JwsHeader
 import org.springframework.security.oauth2.jwt.JwtClaimsSet
 import org.springframework.security.oauth2.jwt.JwtEncoder
 import org.springframework.security.oauth2.jwt.JwtEncoderParameters
@@ -24,6 +26,8 @@ class JwtTokenService(
             .expiresAt(issuedAt.plus(jwtConfigurationProperties.tokenDuration))
             .build()
 
-        return jwtEncoder.encode(JwtEncoderParameters.from(claims)).tokenValue
+        val headers = JwsHeader.with(MacAlgorithm.HS256).build()
+
+        return jwtEncoder.encode(JwtEncoderParameters.from(headers, claims)).tokenValue
     }
 }

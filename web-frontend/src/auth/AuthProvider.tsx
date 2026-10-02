@@ -1,7 +1,7 @@
 import { Backdrop, CircularProgress } from '@mui/material'
 import {useEffect, useState, type PropsWithChildren} from 'react'
 import {AuthContext, type AuthContextValue} from './AuthContext'
-import {csrf, type CsrfResponse, refresh} from './AuthApi'
+import {csrf, login as loginRequest, type CsrfResponse, refresh} from './AuthApi'
 
 const JWT_REFRESH_INTERVAL = 14 * 60 * 1000
 
@@ -34,9 +34,15 @@ export default function AuthProvider({ children }: PropsWithChildren) {
     }
   }, [])
 
+  const login = async (email: string, password: string): Promise<void> => {
+    const response = await loginRequest(email, password)
+    setAccessToken(response.jwtToken)
+  }
+
   const authContextValue: AuthContextValue = {
     loggedIn: accessToken ? true : false,
     jwtToken: accessToken,
+    loginFunc: login,
   }
 
   return (

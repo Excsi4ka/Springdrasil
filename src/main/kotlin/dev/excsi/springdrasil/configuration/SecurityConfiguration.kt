@@ -55,7 +55,13 @@ class SecurityConfiguration(
                     "/admin/dashboard/**",
                     "/api/auth/login",
                     "/api/auth/refresh",
-                    "/api/auth/csrf"
+                    "/api/auth/csrf",
+                    "/",
+                    "/login",
+                    "/register",
+                    "/user/**",
+                    "/assets/**",
+                    "/index.html",
                 ).permitAll()
 
                 it.requestMatchers(

@@ -2,17 +2,23 @@ import {AppBar, Box, Button, Paper, Stack, TextField, Toolbar, Typography} from 
 import ThemeToggle from "../component/ThemeToggle.tsx";
 import {useState} from "react";
 import type {FormEvent} from "react";
+import {useNavigate} from "react-router-dom";
+import {useAuth} from "../auth/AuthContext.ts";
 
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default function LoginPage() {
+    const {loginFunc} = useAuth();
+    const navigate = useNavigate();
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [emailError, setEmailError] = useState("");
     const [passwordError, setPasswordError] = useState("");
+    const [loginError, setLoginError] = useState("");
 
-    const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
         event.preventDefault();
+        setLoginError("");
 
         const trimmedEmail = email.trim();
         const nextEmailError = !trimmedEmail
@@ -29,15 +35,12 @@ export default function LoginPage() {
             return;
         }
 
-        const credentials = {email: trimmedEmail, password: password};
-
-        void fetch("/api/auth/login", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-            },
-            body: JSON.stringify(credentials),
-        });
+        try {
+            await loginFunc(trimmedEmail, password);
+            navigate("/");
+        } catch {
+            setLoginError("Sign in failed. Check your email and password.");
+        }
     };
 
     return (
@@ -84,6 +87,11 @@ export default function LoginPage() {
                     >
                         <>Sign in</>
                     </Typography>
+                    {loginError && (
+                        <Typography color="error" role="alert">
+                            {loginError}
+                        </Typography>
+                    )}
                     <TextField
                         label="Email"
                         name="email"
