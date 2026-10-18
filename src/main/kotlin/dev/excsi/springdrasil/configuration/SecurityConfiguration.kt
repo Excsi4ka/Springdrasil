@@ -86,6 +86,7 @@ class SecurityConfiguration(
             .build()
     }
 
+    // Since both authlib and security use the Authorization header, and they conflict, the authlib path needs to be ignored
     @Bean
     fun bearerTokenResolver(): BearerTokenResolver {
         val defaultResolver = DefaultBearerTokenResolver()

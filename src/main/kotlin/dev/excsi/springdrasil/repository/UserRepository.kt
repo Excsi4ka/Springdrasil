@@ -20,8 +20,14 @@ interface UserRepository : JpaRepository<User, UUID> {
         FROM User u
         JOIN u.profile p
         WHERE (:status IS NULL OR u.status = :status)
-          AND (:name IS NULL OR LOWER(p.profileUsername) LIKE LOWER(CONCAT(:name, '%')))
-          AND (:email IS NULL OR LOWER(u.email) LIKE LOWER(CONCAT(:email, '%')))
+          AND (
+              CAST(:name AS String) IS NULL
+              OR LOWER(p.profileUsername) LIKE LOWER(CONCAT(CAST(:name AS String), '%'))
+          )
+          AND (
+              CAST(:email AS String) IS NULL
+              OR LOWER(u.email) LIKE LOWER(CONCAT(CAST(:email AS String), '%'))
+          )
     """)
     fun findFiltered(
         @Param("status") status: Status?,
