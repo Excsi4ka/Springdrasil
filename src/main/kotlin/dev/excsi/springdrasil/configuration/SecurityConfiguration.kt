@@ -67,6 +67,8 @@ class SecurityConfiguration(
                 it.requestMatchers(
                     "/admin/api/**"
                 ).hasRole("ADMIN")
+
+                it.anyRequest().authenticated()
             }
             .csrf {
                 it.csrfTokenRepository(CookieCsrfTokenRepository.withHttpOnlyFalse())

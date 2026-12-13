@@ -15,8 +15,6 @@ class SignatureService(
 
     private val privateKey = parsePrivateKey(authlibConfigurationProperties.yggdrasilSignaturePrivateKey)
 
-    val publicKeyPem: String = authlibConfigurationProperties.yggdrasilSignaturePublicKey
-
     fun sign(value: String): String {
         val signer = Signature.getInstance("SHA1withRSA")
         signer.initSign(privateKey)
